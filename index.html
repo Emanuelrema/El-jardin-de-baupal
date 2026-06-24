@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Jardín de Baupal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#inicio" class="nav-logo">
+      <img src="logo.png" alt="El Jardín de Baupal" class="nav-logo-img"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-bg">
+      <div class="petal petal-1">🌸</div>
+      <div class="petal petal-2">🌿</div>
+      <div class="petal petal-3">🌷</div>
+      <div class="petal petal-4">🌺</div>
+      <div class="petal petal-5">🌼</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="El Jardín de Baupal" class="hero-logo-img"/>
+      </div>
+      <p class="hero-sub">Arreglos florales que hablan donde las palabras no alcanzan.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        <a href="#contacto" class="btn-ghost">Hacer un Pedido</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Desplázate</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- CATALOGO -->
+  <section id="catalogo" class="section catalog-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-eyebrow">Nuestras Creaciones</p>
+      <h2>Catálogo de Arreglos</h2>
+      <p class="section-desc">Cada arreglo es diseñado con flores frescas de temporada y atención al detalle.</p>
+    </div>
+
+    <div class="filter-bar" data-aos="fade-up" data-aos-delay="100">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="bouquet">Ramos</button>
+      <button class="filter-btn" data-filter="evento">Eventos</button>
+      <button class="filter-btn" data-filter="regalo">Regalos</button>
+      <button class="filter-btn" data-filter="planta">Plantas</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+      <div class="card" data-category="bouquet" data-aos="fade-up" data-aos-delay="0">
+        <div class="card-img" style="background:linear-gradient(135deg,#f9d4d4,#f5a0a0)">
+          <span class="card-emoji">💐</span>
+          <div class="card-badge">Popular</div>
+        </div>
+        <div class="card-body">
+          <h3>Ramo Eterno</h3>
+          <p>Rosas rojas y peonías blancas, símbolo de amor duradero.</p>
+          <div class="card-footer">
+            <span class="price">$850</span>
+            <button class="btn-add" onclick="addToCart('Ramo Eterno', 850)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="regalo" data-aos="fade-up" data-aos-delay="80">
+        <div class="card-img" style="background:linear-gradient(135deg,#d4e9d4,#a0c8a0)">
+          <span class="card-emoji">🌿</span>
+        </div>
+        <div class="card-body">
+          <h3>Jardín Zen</h3>
+          <p>Follaje exótico y flores silvestres para espacios que inspiran.</p>
+          <div class="card-footer">
+            <span class="price">$620</span>
+            <button class="btn-add" onclick="addToCart('Jardín Zen', 620)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="evento" data-aos="fade-up" data-aos-delay="160">
+        <div class="card-img" style="background:linear-gradient(135deg,#f9ecd4,#f0c070)">
+          <span class="card-emoji">🌷</span>
+          <div class="card-badge">Nuevo</div>
+        </div>
+        <div class="card-body">
+          <h3>Primavera Dorada</h3>
+          <p>Tulipanes y girasoles que iluminan cualquier celebración.</p>
+          <div class="card-footer">
+            <span class="price">$980</span>
+            <button class="btn-add" onclick="addToCart('Primavera Dorada', 980)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="bouquet" data-aos="fade-up" data-aos-delay="0">
+        <div class="card-img" style="background:linear-gradient(135deg,#e8d4f9,#c0a0f0)">
+          <span class="card-emoji">🌺</span>
+        </div>
+        <div class="card-body">
+          <h3>Sueño Lavanda</h3>
+          <p>Orquídeas lilas y lavanda fresca para momentos únicos.</p>
+          <div class="card-footer">
+            <span class="price">$1,100</span>
+            <button class="btn-add" onclick="addToCart('Sueño Lavanda', 1100)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="planta" data-aos="fade-up" data-aos-delay="80">
+        <div class="card-img" style="background:linear-gradient(135deg,#d4f0d4,#80c080)">
+          <span class="card-emoji">🪴</span>
+        </div>
+        <div class="card-body">
+          <h3>Suculenta Signature</h3>
+          <p>Conjunto de suculentas en maceta de cerámica artesanal.</p>
+          <div class="card-footer">
+            <span class="price">$450</span>
+            <button class="btn-add" onclick="addToCart('Suculenta Signature', 450)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="regalo" data-aos="fade-up" data-aos-delay="160">
+        <div class="card-img" style="background:linear-gradient(135deg,#ffd4e0,#ff90a0)">
+          <span class="card-emoji">🌸</span>
+        </div>
+        <div class="card-body">
+          <h3>Caja de Rosas</h3>
+          <p>24 rosas premium en caja de lujo, el regalo perfecto.</p>
+          <div class="card-footer">
+            <span class="price">$1,350</span>
+            <button class="btn-add" onclick="addToCart('Caja de Rosas', 1350)">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRITO FLOTANTE -->
+  <div class="cart-fab" id="cartFab" onclick="toggleCart()">
+    🛒 <span class="cart-count" id="cartCount">0</span>
+  </div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none">
+      <span>Total:</span><span id="totalAmount">$0</span>
+    </div>
+    <a href="#contacto" class="btn-primary cart-btn" id="cartCheckout" style="display:none" onclick="toggleCart()">Solicitar por WhatsApp</a>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section services-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-eyebrow">Lo que ofrecemos</p>
+      <h2>Servicios & Eventos</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon">💍</div>
+        <h3>Bodas</h3>
+        <p>Decoración floral completa para tu día más especial. Desde el ramo nupcial hasta el centro de mesa.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon">🎂</div>
+        <h3>Cumpleaños</h3>
+        <p>Arreglos sorpresa y decoraciones festivas para celebrar con estilo.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon">🏢</div>
+        <h3>Empresarial</h3>
+        <p>Suscripciones semanales y decoración de oficinas para ambientes más agradables.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon">🕊️</div>
+        <h3>Condolencias</h3>
+        <p>Arreglos sobrios y elegantes para honrar momentos difíciles con respeto.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon">🎓</div>
+        <h3>Graduaciones</h3>
+        <p>Ramos especiales para celebrar los logros que importan.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon">🚚</div>
+        <h3>Envío a Domicilio</h3>
+        <p>Entregamos tus flores frescas directamente en la puerta. Puntualidad garantizada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="section gallery-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-eyebrow">Nuestro trabajo</p>
+      <h2>Galería</h2>
+      <p class="section-desc">Una muestra de los arreglos y momentos que hemos creado.</p>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="gallery-item g-tall" style="background:linear-gradient(160deg,#f9d4d4,#d4688a)">
+        <span>💐</span><p>Boda en Jardín</p>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(160deg,#d4f0d4,#5a9a5a)">
+        <span>🌿</span><p>Decoración Office</p>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(160deg,#f9ecd4,#d4a040)">
+        <span>🌷</span><p>XV Años</p>
+      </div>
+      <div class="gallery-item g-wide" style="background:linear-gradient(160deg,#e8d4f9,#8040c0)">
+        <span>🌺</span><p>Evento Corporativo</p>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(160deg,#ffd4e0,#d04060)">
+        <span>🌸</span><p>Aniversario</p>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(160deg,#d4e4f9,#4080c0)">
+        <span>🪴</span><p>Jardín Interior</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="section about-section">
+    <div class="about-inner">
+      <div class="about-visual" data-aos="fade-right">
+        <div class="about-img-wrap">
+          <div class="about-img-box">
+            <span class="about-emoji">🌸</span>
+          </div>
+          <div class="about-stat">
+            <strong>+500</strong>
+            <span>Arreglos<br/>entregados</span>
+          </div>
+          <div class="about-stat about-stat-2">
+            <strong>8 años</strong>
+            <span>de experiencia</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text" data-aos="fade-left">
+        <p class="section-eyebrow">Nuestra Historia</p>
+        <h2>Sobre Nosotros</h2>
+        <p>El Jardín de Baupal nació del amor por la naturaleza y el deseo de crear momentos memorables. Fundada hace más de 8 años, nuestra floristería se ha convertido en sinónimo de calidad, frescura y diseño floral excepcional.</p>
+        <p>Trabajamos directamente con productores locales para garantizar flores frescas de la más alta calidad. Cada arreglo es elaborado a mano con atención personal, porque creemos que las flores son una forma de arte.</p>
+        <div class="about-values">
+          <div class="value">✦ Flores frescas garantizadas</div>
+          <div class="value">✦ Diseño personalizado</div>
+          <div class="value">✦ Entrega puntual</div>
+          <div class="value">✦ Satisfacción 100%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section contact-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-eyebrow">Estamos aquí para ti</p>
+      <h2>Contacto & Pedidos</h2>
+      <p class="section-desc">¿Tienes una ocasión especial? Cuéntanos y lo hacemos realidad.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-form" data-aos="fade-right">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="fname" placeholder="Ej. María García"/>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="femail" placeholder="ejemplo@correo.com"/>
+        </div>
+        <div class="form-group">
+          <label>Tipo de arreglo</label>
+          <select id="ftype">
+            <option value="">Selecciona una opción</option>
+            <option>Ramo de flores</option>
+            <option>Decoración de evento</option>
+            <option>Suscripción semanal</option>
+            <option>Regalo personalizado</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea id="fmsg" rows="4" placeholder="Cuéntanos sobre tu ocasión, fecha, colores preferidos..."></textarea>
+        </div>
+        <button class="btn-primary full-width" onclick="sendWhatsApp()">Enviar por WhatsApp 💬</button>
+        <p class="form-note">También puedes escribirnos directamente al <strong>(81) 1234-5678</strong></p>
+      </div>
+      <div class="contact-info" data-aos="fade-left">
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Dirección</strong>
+            <p>Av. Las Flores 142, Col. Jardines,<br/>Monterrey, N.L.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">⏰</span>
+          <div>
+            <strong>Horario</strong>
+            <p>Lunes – Sábado: 9:00 – 19:00<br/>Domingo: 10:00 – 15:00</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">📱</span>
+          <div>
+            <strong>WhatsApp & Teléfono</strong>
+            <p>(81) 1234-5678</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">📸</span>
+          <div>
+            <strong>Síguenos</strong>
+            <p>@eljardindebaupal</p>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>Av. Las Flores 142, Monterrey</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">El Jardín de Baupal</p>
+        <p>Flores que hablan desde el corazón.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <p class="footer-copy">© 2025 El Jardín de Baupal. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
